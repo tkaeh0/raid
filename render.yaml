@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: raid
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/battles
+    envVars:
+      - key: RAID_ADMIN_PASSWORD
+        sync: false
+      - key: RAID_DATA_DIR
+        value: /data
+#    disk:
+#      name: raid-data
+#      mountPath: /data
+#      sizeGB: 1
